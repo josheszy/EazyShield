@@ -38,6 +38,10 @@ def init_db():
         """)
 
 
+# Initialize the database when the application is imported by a production server.
+init_db()
+
+
 # Save a scan result
 def save_scan(result):
     with get_db_connection() as connection:
