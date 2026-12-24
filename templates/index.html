@@ -417,6 +417,17 @@
                 align-items: flex-start;
             }
         }
+            .guidance {
+            margin: 22px 0 25px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #0c1423;
+            line-height: 1.65;
+        }
+        .guidance h3 { margin-bottom: 8px; font-size: 16px; }
+        .guidance p { color: var(--muted); font-size: 14px; }
+        .privacy-note { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 15px; }
     </style>
 </head>
 
@@ -475,6 +486,11 @@
 
             <p>
                 Enter a URL to perform a preliminary security assessment.
+                Eazy Shield checks for suspicious indicators and explains the findings.
+            </p>
+            <p class="privacy-note">
+                Usage analytics use a random, pseudonymous browser cookie to count activity.
+                Submitted URLs are not included in analytics events.
             </p>
         </div>
 
@@ -576,9 +592,22 @@
 
                 </div>
 
+                <section class="guidance">
+                    {% if result.risk == "High" %}
+                        <h3>Recommended action: Avoid this URL</h3>
+                        <p>Eazy Shield detected multiple or significant risk indicators. Do not submit passwords, payment details, or other sensitive information. Verify the destination using the organization's official website or app.</p>
+                    {% elif result.risk == "Medium" %}
+                        <h3>Recommended action: Verify before proceeding</h3>
+                        <p>Some risk indicators were detected. Confirm the domain independently and be cautious with requests for credentials or personal information.</p>
+                    {% else %}
+                        <h3>Recommended action: Continue with caution</h3>
+                        <p>No indicators covered by this scan were detected. This is not proof that the site is trustworthy; remain cautious with unfamiliar websites.</p>
+                    {% endif %}
+                </section>
+
                 <div class="reasons">
 
-                    <h3>Risk Indicators</h3>
+                    <h3>Why this result?</h3>
 
                     {% if result.reasons %}
 
