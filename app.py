@@ -258,6 +258,11 @@ def admin_analytics():
 # Scan history page
 @app.route("/history")
 def history():
+    # Scan History contains submitted URLs, so keep it owner-only.
+    if not admin_analytics_authorized():
+        response = make_response("Admin authentication required.", 401)
+        response.headers["WWW-Authenticate"] = 'Basic realm="Eazy Shield Admin"'
+        return response
     try:
         with get_db_connection() as connection:
             scans = connection.execute("""
