@@ -1,0 +1,366 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Eazy Shield | Scan History</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        header {
+            background: #020617;
+            border-bottom: 1px solid #1e293b;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #38bdf8;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            color: #f8fafc;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .history-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .history-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-top h3 {
+            margin: 0;
+            font-size: 16px;
+            color: #f8fafc;
+        }
+
+        .risk-badge {
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .risk-low {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .risk-medium {
+            background: rgba(250, 204, 21, 0.12);
+            color: #facc15;
+            border: 1px solid rgba(250, 204, 21, 0.3);
+        }
+
+        .risk-high {
+            background: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .url-label {
+            color: #94a3b8;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .url-value {
+            color: #38bdf8;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .detail-box {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .detail-label {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            color: #f8fafc;
+            font-size: 16px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-message {
+            background: #1e293b;
+            border: 1px dashed #475569;
+            padding: 35px;
+            border-radius: 14px;
+            text-align: center;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .back-button,
+        .refresh-button {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-button {
+            background: #38bdf8;
+            color: #020617;
+        }
+
+        .back-button:hover {
+            background: #0ea5e9;
+        }
+
+        .refresh-button {
+            background: #1e293b;
+            color: #38bdf8;
+            border: 1px solid #334155;
+        }
+
+        .refresh-button:hover {
+            border-color: #38bdf8;
+            background: #0f172a;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 30px 15px;
+            margin-top: 50px;
+            border-top: 1px solid #1e293b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+
+            .page-heading h1 {
+                font-size: 26px;
+            }
+
+            .history-card {
+                padding: 18px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🛡️ EAZY SHIELD</div>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/history" class="active">Scan History</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <h1>Scan History</h1>
+
+            <p>
+                Review previously analyzed URLs and their security risk assessments.
+            </p>
+        </div>
+
+        {% if scans %}
+
+            {% for scan in scans %}
+
+                <div class="history-card">
+
+                    <div class="card-top">
+                        <h3>🔍 Scan Record #{{ scan["id"] }}</h3>
+
+                        {% if scan["risk"] == "Low" %}
+                            <span class="risk-badge risk-low">
+                                LOW RISK
+                            </span>
+
+                        {% elif scan["risk"] == "Medium" %}
+                            <span class="risk-badge risk-medium">
+                                MEDIUM RISK
+                            </span>
+
+                        {% else %}
+                            <span class="risk-badge risk-high">
+                                HIGH RISK
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="url-label">Analyzed URL</div>
+
+                    <div class="url-value">
+                        {{ scan["url"] }}
+                    </div>
+
+                    <div class="details-grid">
+
+                        <div class="detail-box">
+                            <div class="detail-label">Risk Score</div>
+
+                            <div class="detail-value">
+                                {{ scan["score"] }}
+                            </div>
+                        </div>
+
+                        <div class="detail-box">
+                            <div class="detail-label">Scan Date</div>
+
+                            <div class="detail-value">
+                                {{ scan["scanned_at"] }}
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                <h3>No Scan History Yet</h3>
+
+                <p>
+                    You haven't analyzed any URLs yet.
+                    Start your first scan to see your results here.
+                </p>
+            </div>
+
+        {% endif %}
+
+        <div class="button-group">
+
+            <a href="/" class="back-button">
+                ← Back to Dashboard
+            </a>
+
+            <a href="/history" class="refresh-button">
+                ↻ Refresh History
+            </a>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Eazy Shield © 2026 | Cybersecurity Protection Platform
+    </footer>
+
+</body>
+</html>
+```

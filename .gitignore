@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.env
+
+# Local database
+eazyshield.db
+
+# Temporary files
+tempCodeRunnerFile.py
+
+# VS Code
+.vscode/
